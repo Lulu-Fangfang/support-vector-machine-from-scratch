@@ -55,8 +55,18 @@ def hinge_loss_example(score, y):
     else:
         return (1 - y * score)
 
-# Step 6 - svm_objective (not yet solved)
-# TODO: implement
+# Step 6 - svm_objective
+def svm_objective(x, y, params, reg_lambda):
+    # TODO: return mean hinge loss over the dataset plus reg_lambda * (w dot w)
+    scores = compute_scores(x, params)
+    hinge_loss = [
+        hinge_loss_example(score, label) 
+        for score, label in zip(scores, y)
+                ]
+    loss_mean = np.mean(hinge_loss)
+    w = params['w']
+    reg_penalty = reg_lambda * (w @ w)
+    return (loss_mean + reg_penalty)
 
 # Step 7 - compute_gradients (not yet solved)
 # TODO: implement
