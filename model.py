@@ -68,8 +68,25 @@ def svm_objective(x, y, params, reg_lambda):
     reg_penalty = reg_lambda * (w @ w)
     return (loss_mean + reg_penalty)
 
-# Step 7 - compute_gradients (not yet solved)
-# TODO: implement
+# Step 7 - compute_gradients
+import numpy as np
+
+def compute_gradients(x, y, params, reg_lambda):
+    """Return {'dw': ndarray shape (n_features,), 'db': float} = gradient of svm_objective."""
+    # TODO: compute the gradient of the SVM objective wrt params['w'] and params['b'].
+    scores = compute_scores(x, params)
+    margins_vector = 1 - y * scores
+
+    active_m = np.where(margins_vector > 0)[0]
+
+    n = x.shape[0]
+    x_active = x[active_m]
+    y_active = y[active_m]
+
+    dw = -(x_active.T @ y_active) / n + 2 * reg_lambda * params['w']
+    db = -y_active.sum() / n
+
+    return {"dw": dw, "db":float(db)}
 
 # Step 8 - apply_update (not yet solved)
 # TODO: implement
