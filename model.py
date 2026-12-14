@@ -37,8 +37,15 @@ def compute_scores(x, params):
     score = x @ params['w'].T + params['b']
     return score
 
-# Step 4 - predict_from_scores (not yet solved)
-# TODO: implement
+# Step 4 - predict_from_scores
+import numpy as np
+
+def predict_from_scores(scores):
+    # TODO: convert a 1-D array of raw scores into +1 / -1 class predictions.
+    label = -np.ones(scores.shape[0])
+    positive = np.where(scores >= 0)
+    label[positive] = 1
+    return label
 
 # Step 5 - hinge_loss_example (not yet solved)
 # TODO: implement
