@@ -88,8 +88,19 @@ def compute_gradients(x, y, params, reg_lambda):
 
     return {"dw": dw, "db":float(db)}
 
-# Step 8 - apply_update (not yet solved)
-# TODO: implement
+# Step 8 - apply_update
+def apply_update(params, grads, learning_rate):
+    # TODO: return a new params dict after one gradient-descent step on 'w' and 'b'.
+    w = params['w']
+    b = params['b']
+    
+    w = w -  grads['dw'] * learning_rate
+    b = b -  grads['db'] * learning_rate
+
+    return {
+        'w': w,
+        'b': b,
+    }
 
 # Step 9 - train_svm (not yet solved)
 # TODO: implement
